@@ -1,0 +1,28 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/accept"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "token": "string"
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 9000

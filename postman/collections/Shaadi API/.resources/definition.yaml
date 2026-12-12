@@ -1,0 +1,8 @@
+$kind: collection
+description: ""
+variables:
+  baseUrl: http://127.0.0.1:4173/api
+auth:
+  - id: ""
+    type: noauth
+    name: No Auth

@@ -1,0 +1,40 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/simulate"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "revision": 5682,
+        "type": "conflict",
+        "guestId": "string",
+        "groupId": "string",
+        "tableId": "string",
+        "target": "string",
+        "names": "string",
+        "accessible": true,
+        "includePending": false,
+        "guests": [
+          "string",
+          "string"
+        ]
+      }
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 9000

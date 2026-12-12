@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/manual"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "revision": 584,
+        "action": "unlock",
+        "guestId": "string",
+        "withGuestId": "string",
+        "groupId": "string",
+        "tableId": "string",
+        "seat": 7314,
+        "draft": [
+          {
+            "guestId": "string",
+            "tableId": "string",
+            "seat": 1602
+          },
+          {
+            "guestId": "string",
+            "tableId": "string",
+            "seat": 802
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": ""
+      }
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/state"
+  method: GET
+  headers:
+    Accept: application/json
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 4000

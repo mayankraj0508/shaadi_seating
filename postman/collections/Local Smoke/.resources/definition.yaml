@@ -1,0 +1,6 @@
+$kind: collection
+name: Local Smoke
+description: Run only against a fresh synthetic or in-memory local database. This collection creates a seating version.
+variables:
+  - key: baseUrl
+    value: http://127.0.0.1:4173/api

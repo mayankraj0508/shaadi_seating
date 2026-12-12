@@ -1,0 +1,17 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/import"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "revision": 7058,
+      "csv": "string"
+    }
+settings: {}
+examples: ./.resources/Import guest CSV.resources/examples
+order: 5000

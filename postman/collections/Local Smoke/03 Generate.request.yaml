@@ -1,0 +1,21 @@
+$kind: http-request
+name: Generate
+order: 3000
+method: POST
+url: "{{baseUrl}}/generate"
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: '{"revision":{{revision}},"seed":42}'
+scripts:
+  - type: afterResponse
+    code: |
+      const plan = pm.response.json().data.plan;
+      pm.test("392 eligible guests seated with zero violations", () => {
+        pm.response.to.have.status(200);
+        pm.expect(plan.status).to.equal("valid");
+        pm.expect(plan.assignments).to.have.lengthOf(392);
+        pm.expect(plan.violations).to.have.lengthOf(0);
+      });

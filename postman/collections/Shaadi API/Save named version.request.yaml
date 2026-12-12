@@ -1,0 +1,17 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/version"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "revision": 973,
+      "name": "string"
+    }
+settings: {}
+examples: ./.resources/Save named version.resources/examples
+order: 15000

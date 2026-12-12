@@ -1,0 +1,37 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/records/:kind/:id"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: kind
+      value: groups
+      disabled: false
+      description: "(Required) "
+    - key: id
+      value: string
+      disabled: false
+      description: "(Required) "
+  body:
+    type: json
+    content: |-
+      {
+        "revision": 1947
+      }
+response:
+  statusCode: 415
+  statusText: Unsupported Media Type
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 8000

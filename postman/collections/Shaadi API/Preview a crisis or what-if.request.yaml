@@ -1,0 +1,28 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/simulate"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "revision": 4915,
+      "type": "close",
+      "guestId": "string",
+      "groupId": "string",
+      "tableId": "string",
+      "target": "string",
+      "names": "string",
+      "accessible": false,
+      "includePending": true,
+      "guests": [
+        "string",
+        "string"
+      ]
+    }
+settings: {}
+examples: ./.resources/Preview a crisis or what-if.resources/examples
+order: 10000

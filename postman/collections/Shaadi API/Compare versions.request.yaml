@@ -1,0 +1,18 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/compare/:before/:after"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: before
+    value: string
+    disabled: false
+    description: "(Required) "
+  - key: after
+    value: string
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Compare versions.resources/examples
+order: 17000

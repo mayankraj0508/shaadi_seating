@@ -1,0 +1,34 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/compare/:before/:after"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: before
+      value: string
+      disabled: false
+      description: "(Required) "
+    - key: after
+      value: string
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 5000

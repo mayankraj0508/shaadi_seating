@@ -1,0 +1,9 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/health"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Health.resources/examples
+order: 1000

@@ -1,0 +1,42 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/records/:kind"
+  method: POST
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: kind
+      value: groups
+      disabled: false
+      description: "(Required) "
+  body:
+    type: json
+    content: |-
+      {
+        "revision": 8655,
+        "record": {
+          "name": "string",
+          "rsvp": "declined",
+          "category": "Adult",
+          "accessible": true,
+          "groupId": "string",
+          "contact": "string",
+          "dietary": "string"
+        }
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 5000

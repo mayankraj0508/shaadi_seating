@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/wedding"
+  method: PUT
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "revision": 816,
+        "name": "string",
+        "date": "1952-12-21",
+        "includePending": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": ""
+      }
+order: 1000

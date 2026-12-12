@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/records/:kind/:id"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: kind
+      value: groups
+      disabled: false
+      description: "(Required) "
+    - key: id
+      value: string
+      disabled: false
+      description: "(Required) "
+  body:
+    type: json
+    content: |-
+      {
+        "revision": 1947
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": ""
+      }
+order: 1000

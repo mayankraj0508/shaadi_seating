@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/compare/:before/:after"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: before
+      value: string
+      disabled: false
+      description: "(Required) "
+    - key: after
+      value: string
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": ""
+      }
+order: 1000

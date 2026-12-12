@@ -1,0 +1,16 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/lookup"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "string"
+    }
+settings: {}
+examples: ./.resources/Find seat with private token.resources/examples
+order: 13000

@@ -1,0 +1,8 @@
+localResources:
+  collections:
+    - ../postman/collections/Local Smoke
+    - ../postman/collections/Shaadi API
+  specs:
+    - ../postman/specs/shaadi.openapi.json
+workspace:
+  id: ''

@@ -1,0 +1,27 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/validate"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "assignments": [
+        {
+          "guestId": "string",
+          "tableId": "string",
+          "seat": 6797
+        },
+        {
+          "guestId": "string",
+          "tableId": "string",
+          "seat": 6145
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/Validate assignments.resources/examples
+order: 8000

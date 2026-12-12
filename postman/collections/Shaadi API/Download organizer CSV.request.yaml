@@ -1,0 +1,14 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/report/:kind"
+method: GET
+headers:
+  Accept: text/csv
+pathVariables:
+  - key: kind
+    value: accessibility
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Download organizer CSV.resources/examples
+order: 14000

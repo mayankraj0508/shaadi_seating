@@ -1,0 +1,18 @@
+$kind: http-request
+name: Guest lookup
+order: 4000
+method: POST
+url: "{{baseUrl}}/lookup"
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: '{"token":"{{lookupCode}}"}'
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("guest response contains only guest-safe fields", () => {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.json().data).to.have.all.keys("name", "table", "seat", "directions");
+      });

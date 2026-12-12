@@ -1,0 +1,20 @@
+$kind: http-request
+name: Reject invalid plan
+order: 5000
+method: POST
+url: "{{baseUrl}}/validate"
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: '{"assignments":[{"guestId":"g5","tableId":"t1","seat":0}]}'
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("independent validation detects illegal seat", () => {
+        pm.response.to.have.status(200);
+        const result = pm.response.json().data;
+        pm.expect(result.status).to.equal("infeasible");
+        pm.expect(result.violations.map(v => v.code)).to.include("capacity");
+      });

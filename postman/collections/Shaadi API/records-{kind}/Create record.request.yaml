@@ -1,0 +1,30 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/records/:kind"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: kind
+    value: groups
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "revision": 8655,
+      "record": {
+        "name": "string",
+        "rsvp": "declined",
+        "category": "Adult",
+        "accessible": true,
+        "groupId": "string",
+        "contact": "string",
+        "dietary": "string"
+      }
+    }
+settings: {}
+examples: ./.resources/Create record.resources/examples
+order: 1000

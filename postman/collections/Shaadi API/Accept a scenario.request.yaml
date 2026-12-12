@@ -1,0 +1,16 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/accept"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "string"
+    }
+settings: {}
+examples: ./.resources/Accept a scenario.resources/examples
+order: 11000

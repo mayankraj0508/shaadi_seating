@@ -1,0 +1,17 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/restore"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "revision": 7776,
+      "id": "string"
+    }
+settings: {}
+examples: ./.resources/Restore version.resources/examples
+order: 16000

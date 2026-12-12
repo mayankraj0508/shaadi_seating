@@ -1,0 +1,17 @@
+$kind: http-request
+name: Demo state
+order: 2000
+method: GET
+url: "{{baseUrl}}/state"
+scripts:
+  - type: afterResponse
+    code: |
+      const state = pm.response.json().data;
+      pm.test("synthetic roster and venue are persisted", () => {
+        pm.response.to.have.status(200);
+        pm.expect(state.wedding.sample).to.equal(true);
+        pm.expect(state.guests).to.have.lengthOf(400);
+        pm.expect(state.tables).to.have.lengthOf(40);
+      });
+      pm.collectionVariables.set("revision", state.revision);
+      pm.collectionVariables.set("lookupCode", state.guests.find(guest => guest.id === "g5").token);

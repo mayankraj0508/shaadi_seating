@@ -1,0 +1,30 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/report/:kind"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: kind
+      value: accessibility
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 3000

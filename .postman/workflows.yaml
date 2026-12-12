@@ -1,0 +1,4 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../postman/specs/shaadi.openapi.json
+      collection: ../postman/collections/Shaadi API

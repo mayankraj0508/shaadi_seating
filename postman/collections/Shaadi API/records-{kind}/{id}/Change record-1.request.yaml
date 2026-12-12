@@ -1,0 +1,26 @@
+$kind: http-request
+name: Change record
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/records/:kind/:id"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: kind
+    value: groups
+    disabled: false
+    description: "(Required) "
+  - key: id
+    value: string
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "revision": 1947
+    }
+settings: {}
+examples: ./.resources/Change record-1.resources/examples
+order: 2000

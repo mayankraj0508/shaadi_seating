@@ -1,0 +1,39 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/validate"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "assignments": [
+          {
+            "guestId": "string",
+            "tableId": "string",
+            "seat": 518
+          },
+          {
+            "guestId": "string",
+            "tableId": "string",
+            "seat": 7707
+          }
+        ]
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 5000

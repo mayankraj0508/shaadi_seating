@@ -1,0 +1,31 @@
+$kind: http-example
+name: Request rejected
+request:
+  url: "{{baseUrl}}/wedding"
+  method: PUT
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "revision": 816,
+        "name": "string",
+        "date": "1952-12-21",
+        "includePending": true
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "message": "string",
+          "details": ""
+        }
+      }
+order: 4000

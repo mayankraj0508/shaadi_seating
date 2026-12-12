@@ -1,0 +1,19 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/wedding"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "revision": 816,
+      "name": "string",
+      "date": "1952-12-21",
+      "includePending": true
+    }
+settings: {}
+examples: ./.resources/Update event.resources/examples
+order: 3000

@@ -1,0 +1,17 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/generate"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "revision": 6325,
+      "seed": 7893
+    }
+settings: {}
+examples: ./.resources/Generate plan.resources/examples
+order: 7000

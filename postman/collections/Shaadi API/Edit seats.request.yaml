@@ -1,0 +1,34 @@
+$kind: http-request
+description: See docs/API_SPECIFICATION.md for action fields and semantics.
+url: "{{baseUrl}}/manual"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "revision": 1791,
+      "action": "unlock",
+      "guestId": "string",
+      "withGuestId": "string",
+      "groupId": "string",
+      "tableId": "string",
+      "seat": 2553,
+      "draft": [
+        {
+          "guestId": "string",
+          "tableId": "string",
+          "seat": 169
+        },
+        {
+          "guestId": "string",
+          "tableId": "string",
+          "seat": 5451
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/Edit seats.resources/examples
+order: 9000
